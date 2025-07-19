@@ -1,6 +1,1 @@
-// This is a single line comment
- /*
- This is a
- multi-line comment
- */
- x := 5;
+0, 1, 42, 123, 999, 1000000, 9

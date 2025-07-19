@@ -1,6 +1,7 @@
-x := 0123;         
-// Leading zero error
- y := 12.;          
-z := .45;          
-// Invalid float format
- // Invalid float format
+123invalid
+-notvalid
+@invalid
+#invalid
+$invalid
+9variable
+.invalid

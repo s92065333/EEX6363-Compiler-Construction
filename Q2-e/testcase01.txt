@@ -1,4 +1,10 @@
- class MyClass isa BaseClass {
- public func myFunction() => void;
- private attribute x : integer;
- }
+testId
+myVariable
+_underscore
+variable123
+MyClass
+a1b2c3
+Test_Case_1
+x
+ABC
+z9
