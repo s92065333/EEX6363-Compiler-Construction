@@ -1,0 +1,7 @@
+// Purpose: Test implement block, function definition inside implement, declaration, and assignment
+implement MyClass {
+    func helper() {
+        integer temp := 0;
+        temp := temp + 1;
+    }
+}

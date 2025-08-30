@@ -1,0 +1,5 @@
+// Purpose: Test variable declarations with and without initialization
+integer a;
+integer b := 5;
+float c;
+float d := 3.14;

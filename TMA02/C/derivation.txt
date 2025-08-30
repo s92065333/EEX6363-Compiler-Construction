@@ -1,69 +1,38 @@
 prog -> { classOrImplOrFunc | statement }*
-classDecl -> CLASS IDENTIFIER '{' prog '}'
-Matched token 279
+implDef -> IMPLEMENT IDENTIFIER '{' prog '}'
+Matched token 275
 Matched IDENTIFIER: MyClass (token 262)
+Matched token 298
+prog -> { classOrImplOrFunc | statement }*
+funcDef -> FUNC IDENTIFIER '(' ')' '{' prog '}'
+Matched token 269
+Matched IDENTIFIER: helper (token 262)
+Matched token 296
+Matched token 297
 Matched token 298
 prog -> { classOrImplOrFunc | statement }*
 statement -> ... (lookahead=264)
 declaration -> type IDENTIFIER [ := expr ]
 Matched token 264
-Matched IDENTIFIER: x (token 262)
+Matched IDENTIFIER: temp (token 262)
 Matched token 286
 expr -> arithExpr (possibly relop)
 arithExpr -> term { (+|-) term }
 term -> factor { (*|/) factor }
 Matched INTEGER_CONSTANT: 0 (token 260)
 Matched token 302
-statement -> ... (lookahead=266)
-declaration -> type IDENTIFIER [ := expr ]
-Matched token 266
-Matched IDENTIFIER: y (token 262)
-Matched token 302
-funcDef -> FUNC IDENTIFIER '(' ')' '{' prog '}'
-Matched token 269
-Matched IDENTIFIER: myFunc (token 262)
-Matched token 296
-Matched token 297
-Matched token 298
-prog -> { classOrImplOrFunc | statement }*
 statement -> ... (lookahead=262)
 statement -> assignment
-Matched IDENTIFIER: x (token 262)
+Matched IDENTIFIER: temp (token 262)
 Matched token 286
 expr -> arithExpr (possibly relop)
 arithExpr -> term { (+|-) term }
 term -> factor { (*|/) factor }
-Matched IDENTIFIER: x (token 262)
+Matched IDENTIFIER: temp (token 262)
 Matched token 292
 term -> factor { (*|/) factor }
 Matched INTEGER_CONSTANT: 0 (token 260)
 Matched token 302
-statement -> ... (lookahead=272)
-statement -> if_stmt
-Matched token 272
-Matched token 296
-expr -> arithExpr (possibly relop)
-arithExpr -> term { (+|-) term }
-term -> factor { (*|/) factor }
-Matched IDENTIFIER: x (token 262)
-Matched token 307
-arithExpr -> term { (+|-) term }
-term -> factor { (*|/) factor }
-Matched INTEGER_CONSTANT: 0 (token 260)
-Matched token 297
-Matched token 298
-prog -> { classOrImplOrFunc | statement }*
-statement -> ... (lookahead=284)
-statement -> write_stmt
-Matched token 284
-Matched token 296
-expr -> arithExpr (possibly relop)
-arithExpr -> term { (+|-) term }
-term -> factor { (*|/) factor }
-Matched IDENTIFIER: x (token 262)
-Matched token 297
-Matched token 302
-Matched token 299
 Matched token 299
 Matched token 299
 

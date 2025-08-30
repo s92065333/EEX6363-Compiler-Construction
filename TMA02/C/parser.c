@@ -1,5 +1,5 @@
 /* parser.c - recursive descent driver with derivation tracing
-   Put this file in your project and compile with lexer + symtab.
+   Related to the TMA02-Part C.
 */
 
 #include <stdio.h>
@@ -18,15 +18,6 @@ FILE *derivationFile;
 
 int yylex(void);
 void yyerror(const char *s);
-
-// access last token semantic values (yylval)
-// extern YYSTYPE yylval;
-// typedef struct
-// {
-//     SymbolEntry *sEntry;
-//     int iValue;
-//     double fValue;
-// } SemanticValue;
 
 // SemanticValue curVal;
 /* use Bison's semantic union type so curVal and yylval are compatible */
@@ -284,34 +275,6 @@ void declaration()
     }
 }
 
-// void declaration()
-// {
-//     fprintf(derivationFile, "declaration -> type IDENTIFIER [ := expr ]\n");
-//     if (lookahead == INTEGER_TOKEN)
-//     {
-//         match(INTEGER_TOKEN);
-//         match(IDENTIFIER);
-//         if (lookahead == ASSIGN_OP)
-//         {
-//             match(ASSIGN_OP);
-//             expr();
-//         }
-//     }
-//     else if (lookahead == FLOAT_TOKEN)
-//     {
-//         match(FLOAT_TOKEN);
-//         match(IDENTIFIER);
-//         if (lookahead == ASSIGN_OP)
-//         {
-//             match(ASSIGN_OP);
-//             expr();
-//         }
-//     }
-//     else
-//     {
-//         yyerror("Expected type in declaration");
-//     }
-// }
 
 void expr()
 {

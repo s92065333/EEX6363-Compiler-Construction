@@ -1,0 +1,5 @@
+// Purpose: Test assignment statements with arithmetic expressions
+a := b + 10;
+b := a - 2;
+c := d * 5.0;
+d := c / 2.0;

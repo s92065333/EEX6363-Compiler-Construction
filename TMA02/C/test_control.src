@@ -1,0 +1,8 @@
+// Purpose: Test control flow statements: if, while, relational expressions, and write
+if (a == b) {
+    write(a);
+}
+
+while (c != 0) {
+    c := c - 1;
+}

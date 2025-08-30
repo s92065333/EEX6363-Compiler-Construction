@@ -1,0 +1,5 @@
+// Purpose: Test input/output statements
+read(a);
+read(b);
+write(a);
+write(b);

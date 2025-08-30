@@ -1,0 +1,10 @@
+class MyClass {
+    integer x := 10;
+    float y;
+    func myFunc() {
+        x := x + 1;
+        if (x > 5) {
+            write(x);
+        }
+    }
+}

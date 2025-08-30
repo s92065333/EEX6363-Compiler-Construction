@@ -1,0 +1,23 @@
+// Purpose: Test class definitions, function definitions, declarations, assignments, if/while, arithmetic, write
+class MyClass {
+    // Declarations
+    integer x := 10;
+    float y;
+
+    // Function definition
+    func myFunc() {
+        // Assignments with arithmetic expressions
+        x := x + 1;
+        y := y * 2.5;
+
+        // If statement
+        if (x > 5) {
+            write(x);
+        }
+
+        // While loop
+        while (y < 20) {
+            y := y + 1;
+        }
+    }
+}
