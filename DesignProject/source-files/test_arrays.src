@@ -1,0 +1,22 @@
+class ArrayTest {
+    integer numbers[5];
+    float average;
+
+    func computeAverage() {
+        integer i := 0;
+        integer total := 0;
+
+        while (i < 5) {
+            total := total + numbers[i];
+            i := i + 1;
+        }
+
+        average := total / 5;
+
+        if (average >= 50) {
+            write(average);
+        } else {
+            write(0);
+        }
+    }
+}

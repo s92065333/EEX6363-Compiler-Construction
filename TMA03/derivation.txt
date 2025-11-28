@@ -1,0 +1,84 @@
+prog -> { classOrImplOrFunc | statement }*
+statement -> ... (lookahead=263)
+declaration -> type IDENTIFIER [ := expr ]
+Matched token 263
+Matched IDENTIFIER: x (token 261)
+Matched token 285
+expr -> arithExpr (possibly relop)
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched INTEGER_CONSTANT: 0 (token 259)
+Matched token 301
+statement -> ... (lookahead=265)
+declaration -> type IDENTIFIER [ := expr ]
+Matched token 265
+Matched IDENTIFIER: y (token 261)
+Matched token 301
+statement -> ... (lookahead=261)
+statement -> assignment
+Matched IDENTIFIER: x (token 261)
+Matched token 285
+expr -> arithExpr (possibly relop)
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched IDENTIFIER: x (token 261)
+Matched token 291
+term -> factor { (*|/) factor }
+Matched INTEGER_CONSTANT: 0 (token 259)
+Matched token 301
+statement -> ... (lookahead=271)
+statement -> if_stmt
+Matched token 271
+Matched token 295
+expr -> arithExpr (possibly relop)
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched IDENTIFIER: x (token 261)
+Matched token 306
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched INTEGER_CONSTANT: 0 (token 259)
+Matched token 296
+Matched token 297
+prog -> { classOrImplOrFunc | statement }*
+statement -> ... (lookahead=283)
+statement -> write_stmt
+Matched token 283
+Matched token 295
+expr -> arithExpr (possibly relop)
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched IDENTIFIER: x (token 261)
+Matched token 296
+Matched token 301
+Matched token 298
+statement -> ... (lookahead=281)
+statement -> while_stmt
+Matched token 281
+Matched token 295
+expr -> arithExpr (possibly relop)
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched IDENTIFIER: x (token 261)
+Matched token 305
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched INTEGER_CONSTANT: 0 (token 259)
+Matched token 296
+Matched token 297
+prog -> { classOrImplOrFunc | statement }*
+statement -> ... (lookahead=261)
+statement -> assignment
+Matched IDENTIFIER: x (token 261)
+Matched token 285
+expr -> arithExpr (possibly relop)
+arithExpr -> term { (+|-) term }
+term -> factor { (*|/) factor }
+Matched IDENTIFIER: x (token 261)
+Matched token 291
+term -> factor { (*|/) factor }
+Matched INTEGER_CONSTANT: 0 (token 259)
+Matched token 301
+Matched token 298
+
+Parsing finished.

@@ -1,0 +1,5 @@
+func localTest() {
+    local integer a := 10;
+    local float b;
+    a := a + 1;
+}

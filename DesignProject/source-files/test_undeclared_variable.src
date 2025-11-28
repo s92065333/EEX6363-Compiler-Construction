@@ -1,0 +1,7 @@
+// Test case 2: Undeclared variable usage
+integer x := 10;
+
+// This should cause an error - y is not declared
+y := x + 5;
+
+write(x);

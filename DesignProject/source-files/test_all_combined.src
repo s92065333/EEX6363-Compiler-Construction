@@ -1,0 +1,16 @@
+integer counter := 10;
+float some_float_value;
+
+counter := counter + 5;
+
+if (counter > 10) {
+    write(counter);
+}
+
+integer first_index := 20;
+integer second_index := 0;
+
+first_index := first_index + 1;
+second_index := first_index;
+
+write(second_index);

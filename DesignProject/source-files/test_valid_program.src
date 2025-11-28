@@ -1,0 +1,16 @@
+// Test case 1: Valid program with proper declarations and assignments
+integer x := 10;
+float y := 3.14;
+
+x := x + 5;
+y := y * 2.0;
+
+if (x > 10) {
+    write(x);
+}
+
+while (y < 20.0) {
+    y := y + 1.0;
+}
+
+write(y);

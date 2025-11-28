@@ -1,0 +1,14 @@
+class LoopTest {
+    integer i := 0;
+    float sum := 0.0;
+
+    func calculateSum() {
+        while (i < 5) {
+            read(i);
+            sum := sum + i;
+            i := i + 1;
+        }
+
+        write(sum);
+    }
+}

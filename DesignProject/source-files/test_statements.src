@@ -1,0 +1,13 @@
+func controlTest() {
+    integer i := 0;
+    while (i < 5) {
+        if (i % 2 == 0) then {
+            write(i);
+        } else {
+            i := i + 1;
+        }
+    }
+    read(x);
+    write(x);
+    return (i);
+}

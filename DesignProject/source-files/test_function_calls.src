@@ -1,0 +1,5 @@
+integer val := 5;
+
+val := val + 1;
+
+write(val);

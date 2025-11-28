@@ -1,0 +1,29 @@
+// Test case 5: Complex expressions and operations
+integer a := 10;
+integer b := 20;
+float c := 3.14;
+float d := 2.71;
+
+// Complex arithmetic expressions
+a := a + b * 2;
+b := (a - b) / 2;
+c := c * d + 1.0;
+d := d / c - 0.5;
+
+// Comparison expressions
+if (a > b) {
+    write(a);
+}
+
+if (c < d) {
+    write(c);
+}
+
+// Nested expressions
+a := (a + b) * (c - d);
+b := a / b + c * d;
+
+write(a);
+write(b);
+write(c);
+write(d);

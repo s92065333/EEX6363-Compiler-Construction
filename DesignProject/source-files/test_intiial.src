@@ -1,0 +1,11 @@
+class SampleClass {
+    integer counter := 10;
+    float rate;
+
+    func incrementCounter() {
+        counter := counter + 1;
+        if (counter > 5) {
+            write(counter);
+        }
+    }
+}

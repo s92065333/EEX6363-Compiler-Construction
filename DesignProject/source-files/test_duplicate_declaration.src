@@ -1,0 +1,9 @@
+// Test case 4: Duplicate declaration
+integer x := 10;
+integer y := 20;
+
+// This should cause duplicate declaration error
+integer x := 30;
+
+write(x);
+write(y);

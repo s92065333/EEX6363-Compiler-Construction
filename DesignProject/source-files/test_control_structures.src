@@ -1,0 +1,35 @@
+// Test case 6: Control structures
+integer i := 0;
+integer sum := 0;
+float average := 0.0;
+
+// While loop
+while (i < 10) {
+    sum := sum + i;
+    i := i + 1;
+}
+
+// If-else structure
+if (sum > 20) {
+    write(sum);
+} else {
+    write(0);
+}
+
+// Nested control structures
+if (sum > 0) {
+    if (sum < 100) {
+        average := sum / 10.0;
+        write(average);
+    }
+}
+
+// Multiple conditions
+if (i > 5 and sum > 20) {
+    write(i);
+    write(sum);
+}
+
+write(i);
+write(sum);
+write(average);

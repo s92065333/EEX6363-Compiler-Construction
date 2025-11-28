@@ -1,0 +1,12 @@
+// Test case 3: Type mismatch errors
+integer x := 10;
+float y := 3.14;
+
+// This should cause type mismatch - assigning float to integer
+x := y;
+
+// This should cause type mismatch - assigning integer to float
+y := x;
+
+write(x);
+write(y);
