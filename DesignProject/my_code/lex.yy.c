@@ -920,109 +920,115 @@ YY_RULE_SETUP
 case 34:
 YY_RULE_SETUP
 #line 54 "lexer.l"
-{ return FLOATING_POINT_CONSTANT; }
+{ 
+    yylval.fValue = atof(yytext); 
+    return FLOATING_POINT_CONSTANT; 
+}
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 55 "lexer.l"
-{ return INTEGER_CONSTANT; }
+#line 58 "lexer.l"
+{ 
+    yylval.iValue = atoi(yytext); 
+    return INTEGER_CONSTANT; 
+}
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 56 "lexer.l"
+#line 62 "lexer.l"
 { yylval.sValue = strdup(yytext); return IDENTIFIER; }
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 58 "lexer.l"
+#line 64 "lexer.l"
 { return PLUS_OP; }
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 59 "lexer.l"
+#line 65 "lexer.l"
 { return MINUS_OP; }
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 60 "lexer.l"
+#line 66 "lexer.l"
 { return MUL_OP; }
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 61 "lexer.l"
+#line 67 "lexer.l"
 { return DIV_OP; }
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 62 "lexer.l"
+#line 68 "lexer.l"
 { return LPAREN; }
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 63 "lexer.l"
+#line 69 "lexer.l"
 { return RPAREN; }
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 64 "lexer.l"
+#line 70 "lexer.l"
 { return LBRACE; }
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 65 "lexer.l"
+#line 71 "lexer.l"
 { return RBRACE; }
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 66 "lexer.l"
+#line 72 "lexer.l"
 { return LBRACKET; }
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 67 "lexer.l"
+#line 73 "lexer.l"
 { return RBRACKET; }
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 68 "lexer.l"
+#line 74 "lexer.l"
 { return SEMICOLON; }
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
-#line 69 "lexer.l"
+#line 75 "lexer.l"
 { return COMMA; }
 	YY_BREAK
 case 49:
 YY_RULE_SETUP
-#line 70 "lexer.l"
+#line 76 "lexer.l"
 { return DOT; }
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
-#line 71 "lexer.l"
+#line 77 "lexer.l"
 { return COLON; }
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
-#line 72 "lexer.l"
+#line 78 "lexer.l"
 { return LT_OP; }
 	YY_BREAK
 case 52:
 YY_RULE_SETUP
-#line 73 "lexer.l"
+#line 79 "lexer.l"
 { return GT_OP; }
 	YY_BREAK
 case 53:
 YY_RULE_SETUP
-#line 75 "lexer.l"
+#line 81 "lexer.l"
 { yyerror("Unrecognized character"); return ERROR_TOKEN; }
 	YY_BREAK
 case 54:
 YY_RULE_SETUP
-#line 76 "lexer.l"
+#line 82 "lexer.l"
 ECHO;
 	YY_BREAK
-#line 1026 "lex.yy.c"
+#line 1032 "lex.yy.c"
 			case YY_STATE_EOF(INITIAL):
 				yyterminate();
 
@@ -1906,5 +1912,4 @@ int main()
 	return 0;
 	}
 #endif
-#line 76 "lexer.l"
-
+#line 82 "lexer.l"

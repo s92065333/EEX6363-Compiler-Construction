@@ -51,8 +51,14 @@ int yylex();
 ">="                  { return GE_OP; }
 "=>"                  { return ARROW; }
 
-([0-9]*\.[0-9]+|[0-9]+\.[0-9]*)([eE][+-]?[0-9]+)? { return FLOATING_POINT_CONSTANT; }
-[0-9]+                { return INTEGER_CONSTANT; }
+([0-9]*\.[0-9]+|[0-9]+\.[0-9]*)([eE][+-]?[0-9]+)? { 
+    yylval.fValue = atof(yytext); 
+    return FLOATING_POINT_CONSTANT; 
+}
+[0-9]+                { 
+    yylval.iValue = atoi(yytext); 
+    return INTEGER_CONSTANT; 
+}
 [a-zA-Z][a-zA-Z0-9_]* { yylval.sValue = strdup(yytext); return IDENTIFIER; }
 
 "+"                   { return PLUS_OP; }

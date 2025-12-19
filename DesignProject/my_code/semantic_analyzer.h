@@ -31,9 +31,9 @@ typedef struct {
     DataType elementType;           // Element type for arrays
     
     // Code generation attributes
-    int memoryOffset;               // Memory offset (stack offset for variables, address for globals)
-    int registerId;                 // Register ID if in register (for optimization)
-    int isInRegister;               // Whether variable is currently in a register
+    int memoryOffset;               // Memory offset for variables
+    int isInRegister;              // Whether variable is in a register
+    int registerId;                // Register ID if in register
 } SymbolEntry;
 
 // Error Entry
@@ -80,6 +80,7 @@ void printErrorsToFile(SemanticAnalyzer *analyzer, FILE *file);
 void performSemanticAnalysis(SemanticAnalyzer *analyzer);
 void buildSymbolTable(SemanticAnalyzer *analyzer, ASTNode *node);
 void performSemanticChecks(SemanticAnalyzer *analyzer, ASTNode *node);
+void checkUnusedVariables(SemanticAnalyzer *analyzer);
 
 // Type checking functions
 int isTypeCompatible(DataType type1, DataType type2);
@@ -87,6 +88,7 @@ DataType getExpressionType(SemanticAnalyzer *analyzer, ASTNode *expr);
 int checkAssignment(SemanticAnalyzer *analyzer, ASTNode *assignment);
 int checkFunctionCall(SemanticAnalyzer *analyzer, ASTNode *functionCall);
 int checkReturnStatement(SemanticAnalyzer *analyzer, ASTNode *returnStmt);
+int checkWriteStatement(SemanticAnalyzer *analyzer, ASTNode *writeStmt);
 
 // Output functions
 void generateSymbolTableFile(SemanticAnalyzer *analyzer, char *filename);

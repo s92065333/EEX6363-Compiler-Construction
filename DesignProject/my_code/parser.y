@@ -4,7 +4,6 @@
 #include <string.h>
 #include "ast.h"
 #include "semantic_analyzer.h"
-#include "codegen.h"
 #include "parser.tab.h"
 
 void yyerror(const char *s);
@@ -204,6 +203,4 @@ expression:
 
 %%
 
-// Main function moved to main.c for better separation of concerns
-// yyerror is defined in main.c
-
+// Note: main() and yyerror() are defined in main.c to avoid multiple definition errors

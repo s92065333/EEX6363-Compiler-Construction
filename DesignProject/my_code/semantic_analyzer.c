@@ -95,11 +95,9 @@ SymbolEntry* addSymbol(SemanticAnalyzer *analyzer, char *name, DataType type,
     entry->isConstructor = 0;
     entry->arraySize = 0;
     entry->elementType = TYPE_UNKNOWN;
-    
-    // Code generation attributes - initialize memory offset
-    entry->memoryOffset = 0;        // Will be calculated during code generation
-    entry->registerId = -1;         // Not in register initially
+    entry->memoryOffset = 0;
     entry->isInRegister = 0;
+    entry->registerId = -1;
     
     analyzer->symbolCount++;
     return entry;
@@ -307,6 +305,37 @@ int checkReturnStatement(SemanticAnalyzer *analyzer, ASTNode *returnStmt) {
     return 1;
 }
 
+// Check write statement
+int checkWriteStatement(SemanticAnalyzer *analyzer, ASTNode *writeStmt) {
+    if (!writeStmt || writeStmt->nodeType != AST_WRITE_STATEMENT) return 0;
+    
+    // The expression inside write statement will be processed recursively
+    // which will mark identifiers as used via getExpressionType
+    // We can optionally check the expression type here if needed
+    if (writeStmt->left) {
+        getExpressionType(analyzer, writeStmt->left);
+    }
+    
+    return 1;
+}
+
+// Check for unused variables and generate warnings
+void checkUnusedVariables(SemanticAnalyzer *analyzer) {
+    for (int i = 0; i < analyzer->symbolCount; i++) {
+        SymbolEntry *entry = &analyzer->symbolTable[i];
+        
+        // Check if variable is declared but never used
+        if (entry->category == CATEGORY_VARIABLE && 
+            entry->isDeclared == 1 && 
+            entry->isUsed == 0) {
+            
+            char warningMsg[200];
+            sprintf(warningMsg, "Variable '%s' is declared but never used", entry->name);
+            addWarning(analyzer, entry->lineNumber, warningMsg);
+        }
+    }
+}
+
 // Build symbol table from AST
 void buildSymbolTable(SemanticAnalyzer *analyzer, ASTNode *node) {
     if (!node) return;
@@ -358,9 +387,18 @@ void performSemanticChecks(SemanticAnalyzer *analyzer, ASTNode *node) {
         case AST_RETURN_STATEMENT:
             checkReturnStatement(analyzer, node);
             break;
+        case AST_WRITE_STATEMENT:
+            checkWriteStatement(analyzer, node);
+            break;
     }
     
-    // Recursively process children
+    // Recursively process children (left, right, children, next)
+    if (node->left) {
+        performSemanticChecks(analyzer, node->left);
+    }
+    if (node->right) {
+        performSemanticChecks(analyzer, node->right);
+    }
     if (node->children) {
         performSemanticChecks(analyzer, node->children);
     }
@@ -380,6 +418,10 @@ void performSemanticAnalysis(SemanticAnalyzer *analyzer) {
     // Phase 2: Perform semantic checks
     printf("Phase 2: Performing semantic checks...\n");
     performSemanticChecks(analyzer, analyzer->ast);
+    
+    // Phase 3: Check for unused variables (warnings)
+    printf("Phase 3: Checking for unused variables...\n");
+    checkUnusedVariables(analyzer);
     
     printf("Semantic analysis completed.\n");
 }

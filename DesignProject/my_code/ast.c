@@ -58,14 +58,55 @@ void addSibling(ASTNode *node, ASTNode *sibling) {
     current->next = sibling;
 }
 
-// Print AST with indentation
-void printAST(ASTNode *root, int level) {
+// Helper function to count children
+static int countChildren(ASTNode *node) {
+    int count = 0;
+    if (node->left) count++;
+    if (node->right) count++;
+    if (node->children) {
+        ASTNode *child = node->children;
+        while (child) {
+            count++;
+            child = child->next;
+        }
+    }
+    return count;
+}
+
+// Helper function to print tree prefix
+static void printTreePrefix(int level, int *prefixStack, int isLast) {
+    for (int i = 0; i < level; i++) {
+        if (i == level - 1) {
+            // Last level - print connector
+            if (isLast) {
+                printf("└── ");
+            } else {
+                printf("├── ");
+            }
+        } else {
+            // Previous levels - print vertical line or space
+            if (prefixStack[i]) {
+                printf("│   ");
+            } else {
+                printf("    ");
+            }
+        }
+    }
+}
+
+// Print AST with tree structure
+static void printASTRecursive(ASTNode *root, int level, int *prefixStack, int isLast, int isSibling, int isProgramDirectChild) {
     if (!root) return;
     
-    for (int i = 0; i < level; i++) {
-        printf("  ");
+    // Print tree prefix (only if not a sibling at same level)
+    if (level > 0 && !isSibling) {
+        printTreePrefix(level, prefixStack, isLast);
+    } else if (isSibling && level > 0) {
+        // For siblings, show them as children of parent
+        printTreePrefix(level, prefixStack, isLast);
     }
     
+    // Print node information
     printf("%s", getStringFromNodeType(root->nodeType));
     if (root->value) {
         printf(" (%s)", root->value);
@@ -76,25 +117,91 @@ void printAST(ASTNode *root, int level) {
     printf(" [Line %d]", root->lineNumber);
     printf("\n");
     
-    // Print children
-    if (root->children) {
-        printAST(root->children, level + 1);
+    // Update prefix stack for children
+    if (level > 0 && !isSibling) {
+        prefixStack[level - 1] = !isLast;
     }
     
-    // Print siblings
-    if (root->next) {
-        printAST(root->next, level);
+    // Collect all children (left, right, children list, and siblings if at root level)
+    int childCount = 0;
+    ASTNode *children[20]; // Increased for more children
+    if (root->left) children[childCount++] = root->left;
+    if (root->right) children[childCount++] = root->right;
+    if (root->children) {
+        ASTNode *child = root->children;
+        while (child && childCount < 20) {
+            children[childCount++] = child;
+            child = child->next;
+        }
+    }
+    
+    // For root PROGRAM node, also include direct siblings as children
+    if (level == 0 && root->nodeType == AST_PROGRAM && root->next) {
+        ASTNode *sibling = root->next;
+        while (sibling && childCount < 20) {
+            children[childCount++] = sibling;
+            sibling = sibling->next;
+        }
+    }
+    
+    // Print all children
+    for (int i = 0; i < childCount; i++) {
+        int childIsLast = (i == childCount - 1);
+        // Mark if this is a direct child of PROGRAM (level 1 from root)
+        int childIsProgramDirectChild = (level == 0 && root->nodeType == AST_PROGRAM);
+        printASTRecursive(children[i], level + 1, prefixStack, childIsLast, 0, childIsProgramDirectChild);
+    }
+    
+    // Print siblings only if:
+    // 1. Not a direct child of PROGRAM (to avoid duplicates - siblings are already collected as PROGRAM children)
+    // 2. Not at root level for PROGRAM node
+    if (root->next && !isProgramDirectChild && (level > 0 || root->nodeType != AST_PROGRAM)) {
+        printASTRecursive(root->next, level, prefixStack, isLast, 1, isProgramDirectChild);
     }
 }
 
-// Print AST to file
-void printASTToFile(ASTNode *root, int level, FILE *file) {
+// Print AST with indentation
+void printAST(ASTNode *root, int level) {
+    if (!root) return;
+    
+    int prefixStack[100] = {0}; // Stack to track prefix lines
+    printASTRecursive(root, 0, prefixStack, 1, 0, 0);
+}
+
+// Helper function to print tree prefix to file
+static void printTreePrefixToFile(int level, int *prefixStack, int isLast, FILE *file) {
+    for (int i = 0; i < level; i++) {
+        if (i == level - 1) {
+            // Last level - print connector
+            if (isLast) {
+                fprintf(file, "└── ");
+            } else {
+                fprintf(file, "├── ");
+            }
+        } else {
+            // Previous levels - print vertical line or space
+            if (prefixStack[i]) {
+                fprintf(file, "│   ");
+            } else {
+                fprintf(file, "    ");
+            }
+        }
+    }
+}
+
+// Print AST to file with tree structure
+static void printASTToFileRecursive(ASTNode *root, int level, int *prefixStack, int isLast, int isSibling, int isProgramDirectChild, FILE *file) {
     if (!root || !file) return;
     
-    for (int i = 0; i < level; i++) {
-        fprintf(file, "  ");
+    // Print tree prefix (only if not a sibling at same level)
+    if (level > 0 && !isSibling) {
+        printTreePrefixToFile(level, prefixStack, isLast, file);
+    } else if (isSibling && level > 0) {
+        // For siblings, show them as children of parent
+        printTreePrefixToFile(level, prefixStack, isLast, file);
     }
     
+    // Print node information
     fprintf(file, "%s", getStringFromNodeType(root->nodeType));
     if (root->value) {
         fprintf(file, " (%s)", root->value);
@@ -105,15 +212,55 @@ void printASTToFile(ASTNode *root, int level, FILE *file) {
     fprintf(file, " [Line %d]", root->lineNumber);
     fprintf(file, "\n");
     
-    // Print children
-    if (root->children) {
-        printASTToFile(root->children, level + 1, file);
+    // Update prefix stack for children
+    if (level > 0 && !isSibling) {
+        prefixStack[level - 1] = !isLast;
     }
     
-    // Print siblings
-    if (root->next) {
-        printASTToFile(root->next, level, file);
+    // Collect all children (left, right, children list, and siblings if at root level)
+    int childCount = 0;
+    ASTNode *children[20]; // Increased for more children
+    if (root->left) children[childCount++] = root->left;
+    if (root->right) children[childCount++] = root->right;
+    if (root->children) {
+        ASTNode *child = root->children;
+        while (child && childCount < 20) {
+            children[childCount++] = child;
+            child = child->next;
+        }
     }
+    
+    // For root PROGRAM node, also include direct siblings as children
+    if (level == 0 && root->nodeType == AST_PROGRAM && root->next) {
+        ASTNode *sibling = root->next;
+        while (sibling && childCount < 20) {
+            children[childCount++] = sibling;
+            sibling = sibling->next;
+        }
+    }
+    
+    // Print all children
+    for (int i = 0; i < childCount; i++) {
+        int childIsLast = (i == childCount - 1);
+        // Mark if this is a direct child of PROGRAM (level 1 from root)
+        int childIsProgramDirectChild = (level == 0 && root->nodeType == AST_PROGRAM);
+        printASTToFileRecursive(children[i], level + 1, prefixStack, childIsLast, 0, childIsProgramDirectChild, file);
+    }
+    
+    // Print siblings only if:
+    // 1. Not a direct child of PROGRAM (to avoid duplicates - siblings are already collected as PROGRAM children)
+    // 2. Not at root level for PROGRAM node
+    if (root->next && !isProgramDirectChild && (level > 0 || root->nodeType != AST_PROGRAM)) {
+        printASTToFileRecursive(root->next, level, prefixStack, isLast, 1, isProgramDirectChild, file);
+    }
+}
+
+// Print AST to file
+void printASTToFile(ASTNode *root, int level, FILE *file) {
+    if (!root || !file) return;
+    
+    int prefixStack[100] = {0}; // Stack to track prefix lines
+    printASTToFileRecursive(root, 0, prefixStack, 1, 0, 0, file);
 }
 
 // Free AST memory

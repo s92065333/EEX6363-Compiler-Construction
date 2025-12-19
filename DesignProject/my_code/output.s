@@ -16,29 +16,60 @@ _start:
     ; Function prologue
     push rbp
     mov rbp, rsp
+    sub rsp, 8
     ; Variable declaration
-    mov eax, 158973520
+    mov eax, 10
     mov [rbp-8], eax
     ; Variable declaration
-    mov eax, 159011888
-    mov [rbp-8], eax
-    ; Variable declaration
-    mov eax, 159011984
-    mov [rbp-8], eax
+    ; Variable y declared (no initialization)
     ; Assignment statement
     mov eax, rax
-    mov ebx, rbx
+    mov ebx, 1
     movd xmm0, eax
     movd xmm1, ebx
     addss xmm0, xmm1
     movd ecx, xmm0
     mov [rbp-8], ecx
+    ; If statement
+    mov eax, rax
+    mov ebx, 5
+    cmp eax, ebx
+    setg al
+    movzx ecx, al
+    cmp ecx, 0
+    je L0
+    ; Write statement
+    mov eax, rax
+    mov rdi, format_int_out
+    mov rsi, eax
+    xor eax, eax
+    call printf
+    jmp L1
+L0:
+L1:
+    ; While statement
+L2:
+    mov eax, rax
+    mov ebx, 20
+    cmp eax, ebx
+    setl al
+    movzx ecx, al
+    cmp ecx, 0
+    je L3
     ; Assignment statement
-    mov eax, 159012384
-    mov [rbp-8], eax
+    mov eax, rax
+    mov ebx, 2
+    movd xmm0, eax
+    movd xmm1, ebx
+    addss xmm0, xmm1
+    movd edx, xmm0
+    mov [rbp-8], edx
+    jmp L2
+L3:
     mov eax, 60
     xor edi, edi
     syscall
     ; Function epilogue
+    add rsp, 8
     pop rbp
     ret

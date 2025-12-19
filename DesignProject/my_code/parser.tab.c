@@ -74,7 +74,6 @@
 #include <string.h>
 #include "ast.h"
 #include "semantic_analyzer.h"
-#include "codegen.h"
 #include "parser.tab.h"
 
 void yyerror(const char *s);
@@ -87,7 +86,7 @@ ASTNode *astRoot = NULL;
 extern FILE *yyin;
 
 
-#line 91 "parser.tab.c"
+#line 90 "parser.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -565,10 +564,10 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    50,    50,    54,    67,    68,    73,    78,    83,    87,
-      91,    97,   103,   106,   107,   112,   117,   123,   128,   137,
-     143,   149,   152,   157,   162,   167,   172,   177,   182,   187,
-     192,   197,   202
+       0,    49,    49,    53,    66,    67,    72,    77,    82,    86,
+      90,    96,   102,   105,   106,   111,   116,   122,   127,   136,
+     142,   148,   151,   156,   161,   166,   171,   176,   181,   186,
+     191,   196,   201
 };
 #endif
 
@@ -1319,16 +1318,16 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* program: %empty  */
-#line 50 "parser.y"
+#line 49 "parser.y"
                 { 
         (yyval.astNode) = createASTNode(AST_PROGRAM, "program", 1, 1);
         astRoot = (yyval.astNode);
     }
-#line 1328 "parser.tab.c"
+#line 1327 "parser.tab.c"
     break;
 
   case 3: /* program: program statement  */
-#line 54 "parser.y"
+#line 53 "parser.y"
                         { 
         if ((yyvsp[-1].astNode) == NULL) {
             (yyval.astNode) = (yyvsp[0].astNode);
@@ -1339,285 +1338,285 @@ yyreduce:
             astRoot = (yyvsp[-1].astNode);
         }
     }
-#line 1343 "parser.tab.c"
+#line 1342 "parser.tab.c"
     break;
 
   case 4: /* statement: declaration SEMICOLON  */
-#line 67 "parser.y"
+#line 66 "parser.y"
                           { (yyval.astNode) = (yyvsp[-1].astNode); }
-#line 1349 "parser.tab.c"
+#line 1348 "parser.tab.c"
     break;
 
   case 5: /* statement: IDENTIFIER ASSIGN_OP expression SEMICOLON  */
-#line 68 "parser.y"
+#line 67 "parser.y"
                                                 { 
         (yyval.astNode) = createASTNode(AST_ASSIGNMENT, ":=", (yylsp[-2]).first_line, (yylsp[-2]).first_column);
         (yyval.astNode)->left = createASTNode(AST_IDENTIFIER, (yyvsp[-3].sValue), (yylsp[-3]).first_line, (yylsp[-3]).first_column);
         (yyval.astNode)->right = (yyvsp[-1].astNode);
     }
-#line 1359 "parser.tab.c"
+#line 1358 "parser.tab.c"
     break;
 
   case 6: /* statement: IF_TOKEN LPAREN expression RPAREN LBRACE program RBRACE  */
-#line 73 "parser.y"
+#line 72 "parser.y"
                                                               { 
         (yyval.astNode) = createASTNode(AST_IF_STATEMENT, "if", (yylsp[-6]).first_line, (yylsp[-6]).first_column);
         (yyval.astNode)->left = (yyvsp[-4].astNode);  // condition
         (yyval.astNode)->right = (yyvsp[-1].astNode); // body
     }
-#line 1369 "parser.tab.c"
+#line 1368 "parser.tab.c"
     break;
 
   case 7: /* statement: WHILE_TOKEN LPAREN expression RPAREN LBRACE program RBRACE  */
-#line 78 "parser.y"
+#line 77 "parser.y"
                                                                  { 
         (yyval.astNode) = createASTNode(AST_WHILE_STATEMENT, "while", (yylsp[-6]).first_line, (yylsp[-6]).first_column);
         (yyval.astNode)->left = (yyvsp[-4].astNode);  // condition
         (yyval.astNode)->right = (yyvsp[-1].astNode); // body
     }
-#line 1379 "parser.tab.c"
+#line 1378 "parser.tab.c"
     break;
 
   case 8: /* statement: READ_TOKEN LPAREN IDENTIFIER RPAREN SEMICOLON  */
-#line 83 "parser.y"
+#line 82 "parser.y"
                                                     { 
         (yyval.astNode) = createASTNode(AST_READ_STATEMENT, "read", (yylsp[-4]).first_line, (yylsp[-4]).first_column);
         (yyval.astNode)->left = createASTNode(AST_IDENTIFIER, (yyvsp[-2].sValue), (yylsp[-2]).first_line, (yylsp[-2]).first_column);
     }
-#line 1388 "parser.tab.c"
+#line 1387 "parser.tab.c"
     break;
 
   case 9: /* statement: WRITE_TOKEN LPAREN expression RPAREN SEMICOLON  */
-#line 87 "parser.y"
+#line 86 "parser.y"
                                                      { 
         (yyval.astNode) = createASTNode(AST_WRITE_STATEMENT, "write", (yylsp[-4]).first_line, (yylsp[-4]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
     }
-#line 1397 "parser.tab.c"
+#line 1396 "parser.tab.c"
     break;
 
   case 10: /* statement: INTEGER_CONSTANT SEMICOLON  */
-#line 91 "parser.y"
+#line 90 "parser.y"
                                  { 
         (yyval.astNode) = createASTNode(AST_INTEGER_LITERAL, NULL, (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->value = malloc(20);
         sprintf((yyval.astNode)->value, "%d", (yyvsp[-1].iValue));
         (yyval.astNode)->dataType = TYPE_INTEGER;
     }
-#line 1408 "parser.tab.c"
+#line 1407 "parser.tab.c"
     break;
 
   case 11: /* statement: FLOATING_POINT_CONSTANT SEMICOLON  */
-#line 97 "parser.y"
+#line 96 "parser.y"
                                         { 
         (yyval.astNode) = createASTNode(AST_FLOAT_LITERAL, NULL, (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->value = malloc(20);
         sprintf((yyval.astNode)->value, "%f", (yyvsp[-1].fValue));
         (yyval.astNode)->dataType = TYPE_FLOAT;
     }
-#line 1419 "parser.tab.c"
+#line 1418 "parser.tab.c"
     break;
 
   case 12: /* statement: IDENTIFIER SEMICOLON  */
-#line 103 "parser.y"
+#line 102 "parser.y"
                            { 
         (yyval.astNode) = createASTNode(AST_IDENTIFIER, (yyvsp[-1].sValue), (yylsp[-1]).first_line, (yylsp[-1]).first_column);
     }
-#line 1427 "parser.tab.c"
+#line 1426 "parser.tab.c"
     break;
 
   case 13: /* statement: error SEMICOLON  */
-#line 106 "parser.y"
+#line 105 "parser.y"
                       { yyerror("Syntax error, skipping to next statement"); (yyval.astNode) = NULL; }
-#line 1433 "parser.tab.c"
+#line 1432 "parser.tab.c"
     break;
 
   case 14: /* statement: SEMICOLON  */
-#line 107 "parser.y"
+#line 106 "parser.y"
                 { (yyval.astNode) = NULL; }
-#line 1439 "parser.tab.c"
+#line 1438 "parser.tab.c"
     break;
 
   case 15: /* declaration: INTEGER_TOKEN IDENTIFIER  */
-#line 112 "parser.y"
+#line 111 "parser.y"
                              { 
         (yyval.astNode) = createASTNode(AST_VAR_DECL, "integer", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->dataType = TYPE_INTEGER;
         (yyval.astNode)->left = createASTNode(AST_IDENTIFIER, (yyvsp[0].sValue), (yylsp[0]).first_line, (yylsp[0]).first_column);
     }
-#line 1449 "parser.tab.c"
+#line 1448 "parser.tab.c"
     break;
 
   case 16: /* declaration: INTEGER_TOKEN IDENTIFIER ASSIGN_OP expression  */
-#line 117 "parser.y"
+#line 116 "parser.y"
                                                     { 
         (yyval.astNode) = createASTNode(AST_VAR_DECL, "integer", (yylsp[-3]).first_line, (yylsp[-3]).first_column);
         (yyval.astNode)->dataType = TYPE_INTEGER;
         (yyval.astNode)->left = createASTNode(AST_IDENTIFIER, (yyvsp[-2].sValue), (yylsp[-2]).first_line, (yylsp[-2]).first_column);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1460 "parser.tab.c"
+#line 1459 "parser.tab.c"
     break;
 
   case 17: /* declaration: FLOAT_TOKEN IDENTIFIER  */
-#line 123 "parser.y"
+#line 122 "parser.y"
                              { 
         (yyval.astNode) = createASTNode(AST_VAR_DECL, "float", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->dataType = TYPE_FLOAT;
         (yyval.astNode)->left = createASTNode(AST_IDENTIFIER, (yyvsp[0].sValue), (yylsp[0]).first_line, (yylsp[0]).first_column);
     }
-#line 1470 "parser.tab.c"
+#line 1469 "parser.tab.c"
     break;
 
   case 18: /* declaration: FLOAT_TOKEN IDENTIFIER ASSIGN_OP expression  */
-#line 128 "parser.y"
+#line 127 "parser.y"
                                                   { 
         (yyval.astNode) = createASTNode(AST_VAR_DECL, "float", (yylsp[-3]).first_line, (yylsp[-3]).first_column);
         (yyval.astNode)->dataType = TYPE_FLOAT;
         (yyval.astNode)->left = createASTNode(AST_IDENTIFIER, (yyvsp[-2].sValue), (yylsp[-2]).first_line, (yylsp[-2]).first_column);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1481 "parser.tab.c"
+#line 1480 "parser.tab.c"
     break;
 
   case 19: /* expression: INTEGER_CONSTANT  */
-#line 137 "parser.y"
+#line 136 "parser.y"
                      { 
         (yyval.astNode) = createASTNode(AST_INTEGER_LITERAL, NULL, (yylsp[0]).first_line, (yylsp[0]).first_column);
         (yyval.astNode)->value = malloc(20);
         sprintf((yyval.astNode)->value, "%d", (yyvsp[0].iValue));
         (yyval.astNode)->dataType = TYPE_INTEGER;
     }
-#line 1492 "parser.tab.c"
+#line 1491 "parser.tab.c"
     break;
 
   case 20: /* expression: FLOATING_POINT_CONSTANT  */
-#line 143 "parser.y"
+#line 142 "parser.y"
                               { 
         (yyval.astNode) = createASTNode(AST_FLOAT_LITERAL, NULL, (yylsp[0]).first_line, (yylsp[0]).first_column);
         (yyval.astNode)->value = malloc(20);
         sprintf((yyval.astNode)->value, "%f", (yyvsp[0].fValue));
         (yyval.astNode)->dataType = TYPE_FLOAT;
     }
-#line 1503 "parser.tab.c"
+#line 1502 "parser.tab.c"
     break;
 
   case 21: /* expression: IDENTIFIER  */
-#line 149 "parser.y"
+#line 148 "parser.y"
                  { 
         (yyval.astNode) = createASTNode(AST_IDENTIFIER, (yyvsp[0].sValue), (yylsp[0]).first_line, (yylsp[0]).first_column);
     }
-#line 1511 "parser.tab.c"
+#line 1510 "parser.tab.c"
     break;
 
   case 22: /* expression: expression PLUS_OP expression  */
-#line 152 "parser.y"
+#line 151 "parser.y"
                                     { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "+", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1521 "parser.tab.c"
+#line 1520 "parser.tab.c"
     break;
 
   case 23: /* expression: expression MINUS_OP expression  */
-#line 157 "parser.y"
+#line 156 "parser.y"
                                      { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "-", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1531 "parser.tab.c"
+#line 1530 "parser.tab.c"
     break;
 
   case 24: /* expression: expression MUL_OP expression  */
-#line 162 "parser.y"
+#line 161 "parser.y"
                                    { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "*", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1541 "parser.tab.c"
+#line 1540 "parser.tab.c"
     break;
 
   case 25: /* expression: expression DIV_OP expression  */
-#line 167 "parser.y"
+#line 166 "parser.y"
                                    { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "/", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1551 "parser.tab.c"
+#line 1550 "parser.tab.c"
     break;
 
   case 26: /* expression: expression EQ_OP expression  */
-#line 172 "parser.y"
+#line 171 "parser.y"
                                   { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "==", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1561 "parser.tab.c"
+#line 1560 "parser.tab.c"
     break;
 
   case 27: /* expression: expression NE_OP expression  */
-#line 177 "parser.y"
+#line 176 "parser.y"
                                   { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "<>", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1571 "parser.tab.c"
+#line 1570 "parser.tab.c"
     break;
 
   case 28: /* expression: expression LE_OP expression  */
-#line 182 "parser.y"
+#line 181 "parser.y"
                                   { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "<=", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1581 "parser.tab.c"
+#line 1580 "parser.tab.c"
     break;
 
   case 29: /* expression: expression GE_OP expression  */
-#line 187 "parser.y"
+#line 186 "parser.y"
                                   { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, ">=", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1591 "parser.tab.c"
+#line 1590 "parser.tab.c"
     break;
 
   case 30: /* expression: expression LT_OP expression  */
-#line 192 "parser.y"
+#line 191 "parser.y"
                                   { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, "<", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1601 "parser.tab.c"
+#line 1600 "parser.tab.c"
     break;
 
   case 31: /* expression: expression GT_OP expression  */
-#line 197 "parser.y"
+#line 196 "parser.y"
                                   { 
         (yyval.astNode) = createASTNode(AST_BINARY_OP, ">", (yylsp[-1]).first_line, (yylsp[-1]).first_column);
         (yyval.astNode)->left = (yyvsp[-2].astNode);
         (yyval.astNode)->right = (yyvsp[0].astNode);
     }
-#line 1611 "parser.tab.c"
+#line 1610 "parser.tab.c"
     break;
 
   case 32: /* expression: LPAREN expression RPAREN  */
-#line 202 "parser.y"
+#line 201 "parser.y"
                                { (yyval.astNode) = (yyvsp[-1].astNode); }
-#line 1617 "parser.tab.c"
+#line 1616 "parser.tab.c"
     break;
 
 
-#line 1621 "parser.tab.c"
+#line 1620 "parser.tab.c"
 
       default: break;
     }
@@ -1815,9 +1814,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 205 "parser.y"
+#line 204 "parser.y"
 
 
-// Main function moved to main.c for better separation of concerns
-// yyerror is defined in main.c
-
+// Note: main() and yyerror() are defined in main.c to avoid multiple definition errors
