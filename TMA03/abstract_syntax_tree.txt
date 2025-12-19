@@ -1,0 +1,20 @@
+=== Abstract Syntax Tree ===
+Source file: .\testwarning.src
+
+PROGRAM (program) [Line 1]
+├── VAR_DECL (integer) [integer] [Line 1]
+│   ├── IDENTIFIER (x) [Line 1]
+│   └── INTEGER_LITERAL (10) [integer] [Line 1]
+├── VAR_DECL (integer) [integer] [Line 1]
+│   ├── IDENTIFIER (y) [Line 1]
+│   └── INTEGER_LITERAL (20) [integer] [Line 1]
+├── VAR_DECL (float) [float] [Line 1]
+│   ├── IDENTIFIER (z) [Line 1]
+│   └── FLOAT_LITERAL (3.140000) [float] [Line 1]
+├── ASSIGNMENT (:=) [Line 1]
+│   ├── IDENTIFIER (x) [Line 1]
+│   └── BINARY_OP (+) [Line 1]
+│       ├── IDENTIFIER (x) [Line 1]
+│       └── INTEGER_LITERAL (5) [integer] [Line 1]
+└── WRITE_STATEMENT (write) [Line 1]
+    └── IDENTIFIER (x) [Line 1]

@@ -4,87 +4,93 @@
 #include "ast.h"
 #include <stdio.h>
 
-/* Semantic analyzer types and prototypes */
+// Enhanced Symbol Table Entry
 typedef struct {
-    char *name;
-    DataType type;
-    char *scope;
-    SymbolCategory category;
-    int lineNumber;
-    int isDeclared;
-    int isUsed;
-    int isPublic;
-    int isPrivate;
-
-    DataType returnType;
-    int parameterCount;
-    char **parameterTypes;
-    char **parameterNames;
-
-    char *className;
-    int isConstructor;
-
-    int arraySize;
-    DataType elementType;
+    char *name;                     // Symbol name
+    DataType type;                  // Data type
+    char *scope;                    // Scope name
+    SymbolCategory category;        // Category (var/func/class/attribute)
+    int lineNumber;                 // Declaration line number
+    int isDeclared;                 // Whether symbol is declared
+    int isUsed;                     // Whether symbol is used
+    int isPublic;                   // Visibility (for attributes)
+    int isPrivate;                  // Visibility (for attributes)
+    
+    // Function-specific attributes
+    DataType returnType;            // Return type for functions
+    int parameterCount;             // Number of parameters
+    char **parameterTypes;          // Parameter types
+    char **parameterNames;          // Parameter names
+    
+    // Class-specific attributes
+    char *className;                // Class name for attributes
+    int isConstructor;              // Whether it's a constructor
+    
+    // Array-specific attributes
+    int arraySize;                  // Array size
+    DataType elementType;           // Element type for arrays
 } SymbolEntry;
 
+// Error Entry
 typedef struct {
     int lineNumber;
     char *message;
-    char *severity;
+    char *severity;                 // "ERROR" or "WARNING"
 } SemanticError;
 
+// Semantic Analyzer Structure
 typedef struct {
-    SymbolEntry *symbolTable;
-    int symbolCount;
-    int maxSymbols;
-
-    SemanticError *errors;
-    int errorCount;
-    int maxErrors;
-
-    char *currentScope;
-    char *currentClass;
-    ASTNode *ast;
+    SymbolEntry *symbolTable;       // Symbol table
+    int symbolCount;                // Number of symbols
+    int maxSymbols;                 // Maximum symbols
+    
+    SemanticError *errors;          // Error list
+    int errorCount;                 // Number of errors
+    int maxErrors;                  // Maximum errors
+    
+    char *currentScope;             // Current scope
+    char *currentClass;              // Current class
+    ASTNode *ast;                   // Abstract Syntax Tree
 } SemanticAnalyzer;
 
-/* Creation / destruction */
+// Function prototypes
 SemanticAnalyzer* createSemanticAnalyzer(ASTNode *ast);
 void freeSemanticAnalyzer(SemanticAnalyzer *analyzer);
 
-/* Symbol table operations */
-SymbolEntry* addSymbol(SemanticAnalyzer *analyzer, char *name, DataType type,
+// Symbol table operations
+SymbolEntry* addSymbol(SemanticAnalyzer *analyzer, char *name, DataType type, 
                       char *scope, SymbolCategory category, int lineNumber);
 SymbolEntry* lookupSymbol(SemanticAnalyzer *analyzer, char *name, char *scope);
 SymbolEntry* lookupSymbolInScope(SemanticAnalyzer *analyzer, char *name, char *scope);
 void enterScope(SemanticAnalyzer *analyzer, char *scopeName);
 void exitScope(SemanticAnalyzer *analyzer);
 
-/* Error handling */
+// Error handling
 void addError(SemanticAnalyzer *analyzer, int lineNumber, char *message);
 void addWarning(SemanticAnalyzer *analyzer, int lineNumber, char *message);
 void printErrors(SemanticAnalyzer *analyzer);
 void printErrorsToFile(SemanticAnalyzer *analyzer, FILE *file);
 
-/* Analysis phases */
+// Semantic analysis phases
 void performSemanticAnalysis(SemanticAnalyzer *analyzer);
 void buildSymbolTable(SemanticAnalyzer *analyzer, ASTNode *node);
 void performSemanticChecks(SemanticAnalyzer *analyzer, ASTNode *node);
+void checkUnusedVariables(SemanticAnalyzer *analyzer);
 
-/* Type checking */
+// Type checking functions
 int isTypeCompatible(DataType type1, DataType type2);
 DataType getExpressionType(SemanticAnalyzer *analyzer, ASTNode *expr);
 int checkAssignment(SemanticAnalyzer *analyzer, ASTNode *assignment);
 int checkFunctionCall(SemanticAnalyzer *analyzer, ASTNode *functionCall);
 int checkReturnStatement(SemanticAnalyzer *analyzer, ASTNode *returnStmt);
 
-/* Output */
+// Output functions
 void generateSymbolTableFile(SemanticAnalyzer *analyzer, char *filename);
 void generateErrorFile(SemanticAnalyzer *analyzer, char *filename);
 void printSymbolTable(SemanticAnalyzer *analyzer);
 void printSymbolTableToFile(SemanticAnalyzer *analyzer, FILE *file);
 
-/* Utilities */
+// Utility functions
 char* createScopeName(char *parent, char *child);
 int isNumericType(DataType type);
 int isAssignmentOperator(char *op);

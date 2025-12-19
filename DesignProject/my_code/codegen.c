@@ -62,11 +62,11 @@ void freeRegisterPool(RegisterPool *pool) {
     free(pool);
 }
 
-// Spill register to stack
+
 void spillRegister(RegisterPool *pool, Register reg, CodeGenerator *gen, DataType type) {
     TempVar *temp = allocateTempVar(pool, type);
     
-    // Store register value to temporary on stack
+    
     char location[50];
     sprintf(location, "[rbp%d]", temp->stackOffset);
     
@@ -76,21 +76,17 @@ void spillRegister(RegisterPool *pool, Register reg, CodeGenerator *gen, DataTyp
         fprintf(gen->outputFile, "    movd xmm0, %s\n", getRegisterName32(reg));
         fprintf(gen->outputFile, "    movss %s, xmm0\n", location);
     }
-    
-    // Mark register as free
+  
     deallocateRegister(pool, reg);
 }
 
 Register allocateRegister(RegisterPool *pool) {
-    // Simple allocation: find first available register
     for (int i = 0; i < REGISTER_COUNT; i++) {
         if (!pool->inUse[i]) {
             pool->inUse[i] = 1;
             return pool->registers[i];
         }
     }
-    
-    // No register available - need to spill to stack
     return REG_NONE;
 }
 
@@ -442,18 +438,18 @@ SymbolEntry* lookupVariableInScope(CodeGenerator *gen, char *varName, char *scop
     return entry;
 }
 
-// Calculate and assign memory offsets for variables in current function
+
 void calculateMemoryOffsets(CodeGenerator *gen, FunctionFrame *frame) {
     if (!frame || !gen) return;
     
-    int currentOffset = -8;  // Start from -8 (skip saved rbp)
+    int currentOffset = -8;  
     int varSize;
     
-    // Calculate offsets for all variables in current scope
+   
     for (int i = 0; i < gen->semanticAnalyzer->symbolCount; i++) {
         SymbolEntry *entry = &gen->semanticAnalyzer->symbolTable[i];
         
-        // Only process variables in current function scope
+      
         if (entry->category == CATEGORY_VARIABLE || 
             entry->category == CATEGORY_LOCAL ||
             entry->category == CATEGORY_PARAMETER) {
@@ -461,24 +457,24 @@ void calculateMemoryOffsets(CodeGenerator *gen, FunctionFrame *frame) {
             if (strcmp(entry->scope, frame->functionName) == 0 ||
                 strcmp(entry->scope, "global") == 0) {
                 
-                // Calculate size based on type
+                
                 if (entry->type == TYPE_INTEGER) {
-                    varSize = 4;  // 32-bit integer
+                    varSize = 4;  
                 } else if (entry->type == TYPE_FLOAT) {
-                    varSize = 8;  // 64-bit float
+                    varSize = 8;  
                 } else {
-                    varSize = 8;  // Default alignment
+                    varSize = 8;  
                 }
                 
-                // For parameters, use positive offset
+               
                 if (entry->category == CATEGORY_PARAMETER) {
                     entry->memoryOffset = frame->paramOffset;
-                    frame->paramOffset += 8;  // Parameters are 8 bytes (x86-64)
+                    frame->paramOffset += 8;  
                 } else {
-                    // Local variables use negative offset
+                    
                     entry->memoryOffset = currentOffset;
                     currentOffset -= varSize;
-                    // Align to 8 bytes
+                    
                     currentOffset = (currentOffset / 8) * 8;
                 }
             }

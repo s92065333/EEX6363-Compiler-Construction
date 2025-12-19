@@ -1818,9 +1818,9 @@ yyreturnlab:
 
 
 int main(int argc, char *argv[]) {
-    printf("TMA03\n");
-    printf("Kaveesha Mendis\n");
-    printf("221425333\n\n");
+    printf("=== Semantic Analyzer for TMA 3 ===\n");
+    printf("Compiler Construction - EEX6363\n");
+    printf("The Open University of Sri Lanka\n\n");
     
     if (argc < 2) {
         printf("Usage: %s <input_file>\n", argv[0]);
@@ -1849,6 +1849,18 @@ int main(int argc, char *argv[]) {
         if (astRoot) {
             printf("\n=== Abstract Syntax Tree ===\n");
             printAST(astRoot, 0);
+            
+            // Write AST to file
+            FILE *astFile = fopen("abstract_syntax_tree.txt", "w");
+            if (astFile) {
+                fprintf(astFile, "=== Abstract Syntax Tree ===\n");
+                fprintf(astFile, "Source file: %s\n\n", argv[1]);
+                printASTToFile(astRoot, 0, astFile);
+                fclose(astFile);
+                printf("Abstract syntax tree written to abstract_syntax_tree.txt\n");
+            } else {
+                fprintf(stderr, "Warning: Cannot open abstract_syntax_tree.txt for writing\n");
+            }
             
             // Create semantic analyzer
             SemanticAnalyzer *analyzer = createSemanticAnalyzer(astRoot);
@@ -1880,4 +1892,3 @@ int main(int argc, char *argv[]) {
 void yyerror(const char *s) {
     fprintf(stderr, "Parse error: %s\n", s);
 }
-

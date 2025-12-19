@@ -1,0 +1,10 @@
+// Test case: Unused variables should generate warnings
+integer x := 10;
+integer y := 20;
+float z := 3.14;
+
+// Only x is used
+x := x + 5;
+write(x);
+
+// y and z are declared but never used - should generate warnings

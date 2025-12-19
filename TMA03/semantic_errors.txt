@@ -1,2 +1,3 @@
 === SEMANTIC ERRORS ===
-No semantic errors found.
+Line 1: WARNING - Variable 'y' is declared but never used
+Line 1: WARNING - Variable 'z' is declared but never used

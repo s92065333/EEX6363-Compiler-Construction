@@ -1,4 +1,0 @@
-=== Code Generation Errors ===
-Total errors: 0
-
-No code generation errors found.

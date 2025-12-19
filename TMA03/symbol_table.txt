@@ -1,6 +1,7 @@
 === SYMBOL TABLE ===
 Name            Type       Scope           Category   Line 
 --------------------------------------------------------
-myVar           integer    global          variable   1    
-pi              float      global          variable   1    
+x               integer    global          variable   1    
+y               integer    global          variable   1    
+z               float      global          variable   1    
 --------------------------------------------------------

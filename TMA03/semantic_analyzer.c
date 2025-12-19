@@ -302,6 +302,23 @@ int checkReturnStatement(SemanticAnalyzer *analyzer, ASTNode *returnStmt) {
     return 1;
 }
 
+// Check for unused variables and generate warnings
+void checkUnusedVariables(SemanticAnalyzer *analyzer) {
+    for (int i = 0; i < analyzer->symbolCount; i++) {
+        SymbolEntry *entry = &analyzer->symbolTable[i];
+        
+        // Check if variable is declared but never used
+        if (entry->category == CATEGORY_VARIABLE && 
+            entry->isDeclared == 1 && 
+            entry->isUsed == 0) {
+            
+            char warningMsg[200];
+            sprintf(warningMsg, "Variable '%s' is declared but never used", entry->name);
+            addWarning(analyzer, entry->lineNumber, warningMsg);
+        }
+    }
+}
+
 // Build symbol table from AST
 void buildSymbolTable(SemanticAnalyzer *analyzer, ASTNode *node) {
     if (!node) return;
@@ -375,6 +392,10 @@ void performSemanticAnalysis(SemanticAnalyzer *analyzer) {
     // Phase 2: Perform semantic checks
     printf("Phase 2: Performing semantic checks...\n");
     performSemanticChecks(analyzer, analyzer->ast);
+    
+    // Phase 3: Check for unused variables (warnings)
+    printf("Phase 3: Checking for unused variables...\n");
+    checkUnusedVariables(analyzer);
     
     printf("Semantic analysis completed.\n");
 }
